@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indicador — Empresas próximas, indicadas com critério</title>
+<meta name="description" content="O Indicador reúne comércios e serviços da sua região, organizados por distância, categoria e reputação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./CSS/style.css">
+</head>
+<body>
+
+<header class="site-header" id="topo">
+  <div class="wrap header-inner">
+    <a href="#topo" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+          <line x1="12" y1="1.4" x2="12" y2="5" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </span>
+      Indicador
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#proximas">Empresas próximas</a>
+      <a href="#para-empresas">Para empresas</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#para-empresas" class="btn btn-ghost">Cadastrar empresa</a>
+      <a href="#buscar" class="btn btn-primary">Buscar região</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="buscar">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Guia local de confiança</p>
+        <h1>Encontre empresas próximas, indicadas por quem conhece a região.</h1>
+        <p class="hero-lead">
+          O Indicador reúne comércios e serviços do seu bairro, organizados por distância,
+          categoria e reputação — para você decidir com informação, não com sorte.
+        </p>
+
+        <form class="search-panel" id="searchForm">
+          <div class="field">
+            <label for="local">Sua localização</label>
+            <input type="text" id="local" name="local" placeholder="Endereço, bairro ou CEP" value="Bairro Jardim das Acácias">
+          </div>
+          <div class="field">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria">
+              <option value="todas">Todas as categorias</option>
+              <option value="alimentacao">Alimentação e bebidas</option>
+              <option value="saude">Saúde e bem-estar</option>
+              <option value="servicos">Serviços profissionais</option>
+              <option value="casa">Casa e reforma</option>
+              <option value="automotivo">Automotivo</option>
+              <option value="comercio">Comércio local</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-search">Indicar empresas</button>
+        </form>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>Empresas mapeadas</dt>
+            <dd>3.412</dd>
+          </div>
+          <div>
+            <dt>Regiões ativas</dt>
+            <dd>58</dd>
+          </div>
+          <div>
+            <dt>Avaliação média</dt>
+            <dd>4,7 / 5</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-radar" aria-hidden="true">
+        <div class="radar">
+          <div class="radar-ring ring-1"></div>
+          <div class="radar-ring ring-2"></div>
+          <div class="radar-ring ring-3"></div>
+          <span class="radar-label label-1">500 m</span>
+          <span class="radar-label label-2">1,2 km</span>
+          <span class="radar-label label-3">2 km</span>
+          <div class="radar-center"></div>
+          <div class="radar-sweep"></div>
+
+          <div class="radar-pin pin-a" style="--x:32%; --y:38%;">
+            <span class="pin-dot"></span>
+            <span class="pin-tag">Padaria Bom Grão · 0,4 km</span>
+          </div>
+          <div class="radar-pin pin-b" style="--x:68%; --y:30%;">
+            <span class="pin-dot"></span>
+            <span class="pin-tag">Clínica Vitalis · 0,9 km</span>
+          </div>
+          <div class="radar-pin pin-c" style="--x:60%; --y:70%;">
+            <span class="pin-dot"></span>
+            <span class="pin-tag">Auto Center Rota 12 · 1,6 km</span>
+          </div>
+          <div class="radar-pin pin-d" style="--x:24%; --y:66%;">
+            <span class="pin-dot"></span>
+            <span class="pin-tag">Estúdio Marcenaria Cedro · 1,1 km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how" id="como-funciona">
+    <div class="wrap">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Três passos até a indicação certa</h2>
+
+      <ol class="steps">
+        <li>
+          <span class="step-index">01</span>
+          <h3>Informe sua localização</h3>
+          <p>Digite endereço, bairro ou CEP. O Indicador calcula automaticamente o raio de proximidade.</p>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <h3>Veja indicações organizadas por distância</h3>
+          <p>As empresas aparecem ordenadas do mais perto ao mais longe, com categoria e horário de funcionamento.</p>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <h3>Compare e escolha com avaliações reais</h3>
+          <p>Cada indicação traz nota, número de avaliações e comentários de quem já foi atendido.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categories" id="categorias">
+    <div class="wrap">
+      <p class="eyebrow">Categorias</p>
+      <h2>Explore por tipo de negócio</h2>
+
+      <div class="category-grid">
+        <button class="category-card" data-filter="alimentacao">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M12 6v14M8 6v8a4 4 0 0 0 8 0V6M28 6c-4 3-4 9-4 12v16M28 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Alimentação e bebidas</span>
+          <small>412 indicações</small>
+        </button>
+
+        <button class="category-card" data-filter="saude">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M20 8v24M8 20h24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span>Saúde e bem-estar</span>
+          <small>286 indicações</small>
+        </button>
+
+        <button class="category-card" data-filter="servicos">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M9 31 26 14a3 3 0 0 0 0-4l-1-1a3 3 0 0 0-4 0L4 26v5h5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 11l5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Serviços profissionais</span>
+          <small>531 indicações</small>
+        </button>
+
+        <button class="category-card" data-filter="casa">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M6 20 20 8l14 12M10 18v14h20V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Casa e reforma</span>
+          <small>347 indicações</small>
+        </button>
+
+        <button class="category-card" data-filter="automotivo">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M6 24 9 15h22l3 9v7H6v-7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="13" cy="27" r="2.4" fill="currentColor"/><circle cx="27" cy="27" r="2.4" fill="currentColor"/></svg>
+          <span>Automotivo</span>
+          <small>198 indicações</small>
+        </button>
+
+        <button class="category-card" data-filter="comercio">
+          <svg viewBox="0 0 40 40" width="28" height="28"><path d="M7 14h26l-2 18H9L7 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 14a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Comércio local</span>
+          <small>623 indicações</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPRESAS PRÓXIMAS -->
+  <section class="nearby" id="proximas">
+    <div class="wrap">
+      <div class="nearby-head">
+        <div>
+          <p class="eyebrow">Empresas próximas</p>
+          <h2>Indicações em Jardim das Acácias</h2>
+        </div>
+        <p class="nearby-note">Ordenado por distância a partir do endereço informado</p>
+      </div>
+
+      <ul class="business-list" id="businessList">
+
+        <li class="business-card" data-cat="alimentacao">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Padaria Bom Grão</h3>
+              <span class="tag">Alimentação e bebidas</span>
+            </div>
+            <p>Padaria de bairro com produção própria de pães e conservas, atendimento desde 2011.</p>
+            <p class="business-address">Rua das Camélias, 128 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">0,4 km</span>
+            <span class="rating">4,8 <small>(212 avaliações)</small></span>
+            <span class="status status-open">Aberto agora</span>
+          </div>
+        </li>
+
+        <li class="business-card" data-cat="saude">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Clínica Vitalis</h3>
+              <span class="tag">Saúde e bem-estar</span>
+            </div>
+            <p>Clínica médica multidisciplinar com atendimento em clínica geral, fisioterapia e nutrição.</p>
+            <p class="business-address">Av. Aroeira, 540 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">0,9 km</span>
+            <span class="rating">4,6 <small>(158 avaliações)</small></span>
+            <span class="status status-open">Aberto agora</span>
+          </div>
+        </li>
+
+        <li class="business-card" data-cat="casa">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Estúdio Marcenaria Cedro</h3>
+              <span class="tag">Casa e reforma</span>
+            </div>
+            <p>Móveis planejados e restauração de peças em madeira maciça, projeto sob medida.</p>
+            <p class="business-address">Rua dos Ipês, 74 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">1,1 km</span>
+            <span class="rating">4,9 <small>(87 avaliações)</small></span>
+            <span class="status status-closed">Fecha às 18h</span>
+          </div>
+        </li>
+
+        <li class="business-card" data-cat="servicos">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Contábil Rumo Certo</h3>
+              <span class="tag">Serviços profissionais</span>
+            </div>
+            <p>Contabilidade para pequenas empresas e autônomos, abertura de CNPJ e folha de pagamento.</p>
+            <p class="business-address">Rua das Camélias, 302, sala 4 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">1,3 km</span>
+            <span class="rating">4,7 <small>(64 avaliações)</small></span>
+            <span class="status status-open">Aberto agora</span>
+          </div>
+        </li>
+
+        <li class="business-card" data-cat="automotivo">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Auto Center Rota 12</h3>
+              <span class="tag">Automotivo</span>
+            </div>
+            <p>Mecânica geral, alinhamento e balanceamento, diagnóstico eletrônico para todas as marcas.</p>
+            <p class="business-address">Av. Rota 12, 1.180 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">1,6 km</span>
+            <span class="rating">4,5 <small>(139 avaliações)</small></span>
+            <span class="status status-open">Aberto agora</span>
+          </div>
+        </li>
+
+        <li class="business-card" data-cat="comercio">
+          <div class="business-main">
+            <div class="business-title">
+              <h3>Papelaria Traço Fino</h3>
+              <span class="tag">Comércio local</span>
+            </div>
+            <p>Material de escritório, gráfica rápida e serviços de impressão para empresas da região.</p>
+            <p class="business-address">Rua das Magnólias, 45 — Jardim das Acácias</p>
+          </div>
+          <div class="business-meta">
+            <span class="distance">1,8 km</span>
+            <span class="rating">4,4 <small>(96 avaliações)</small></span>
+            <span class="status status-closed">Fecha às 19h</span>
+          </div>
+        </li>
+
+      </ul>
+
+      <p class="empty-state" id="emptyState" hidden>Nenhuma empresa encontrada para esta categoria dentro do raio selecionado.</p>
+    </div>
+  </section>
+
+  <!-- PARA EMPRESAS -->
+  <section class="cta-business" id="para-empresas">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="eyebrow eyebrow-inverse">Para empresas</p>
+        <h2>Sua empresa também pode aparecer no Indicador</h2>
+        <p class="cta-lead">
+          Cadastre seu negócio, defina o raio de atendimento e apareça para quem está
+          procurando exatamente o que você oferece, perto de onde já está.
+        </p>
+        <ul class="cta-list">
+          <li>Ficha completa com fotos, horário e formas de contato</li>
+          <li>Painel com distância média dos clientes que chegam até você</li>
+          <li>Avaliações verificadas, vinculadas a atendimentos reais</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Cadastrar minha empresa</a>
+      </div>
+
+      <div class="cta-panel">
+        <div class="cta-panel-row">
+          <span>Plano Básico</span>
+          <strong>Gratuito</strong>
+        </div>
+        <p class="cta-panel-desc">Ficha na região, avaliações e posição por proximidade.</p>
+        <div class="cta-panel-divider"></div>
+        <div class="cta-panel-row">
+          <span>Plano Destaque</span>
+          <strong>R$ 79/mês</strong>
+        </div>
+        <p class="cta-panel-desc">Prioridade na lista, estatísticas de busca e relatório mensal.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a href="#topo" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+            <line x1="12" y1="1.4" x2="12" y2="5" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </span>
+        Indicador
+      </a>
+      <p>Empresas próximas, indicadas com critério.</p>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Visitantes</h4>
+      <a href="#buscar">Buscar região</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Empresas</h4>
+      <a href="#para-empresas">Cadastrar empresa</a>
+      <a href="#para-empresas">Planos</a>
+      <a href="#">Central de ajuda</a>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Institucional</h4>
+      <a href="#">Sobre o Indicador</a>
+      <a href="#">Termos de uso</a>
+      <a href="#">Privacidade</a>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2026 Indicador. Todos os direitos reservados.</span>
+    <span>Plataforma independente de indicação de empresas locais.</span>
+  </div>
+</footer>
+
+<script src="./JS/script.js"></script>
+</body>
+</html>
